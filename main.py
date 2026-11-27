@@ -19,6 +19,9 @@ TEXT = (
 
 
 def main() -> None:
+    # Gate: the entry must be 1..1000 Unicode characters, not only whitespace.
+    assert 1 <= len(TEXT) <= 1000, f"text is {len(TEXT)} characters"
+    assert TEXT.strip(), "text must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT)
